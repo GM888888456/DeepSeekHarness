@@ -75,14 +75,14 @@ open DeepHarness.xcodeproj
 
 ### 方式 B · 本地脚本（macOS，一条命令）
 ```bash
-./build_ipa.sh                    # 产出未签名 DeepSeek-Harness.ipa
+./build_ipa.sh                    # 产出未签名 DeepSeekHarness.ipa
 TEAM=你的TeamID ./build_ipa.sh    # 用你的开发者团队签名
 ```
 未签名的 `.ipa` 可用 **Sideloadly / AltStore / esign / CtrlFaderTool** 侧载，或再签名后安装。
 
 ### 方式 C · GitHub Actions（无需本地 Mac）
 把本目录推到 GitHub，动作 **Build IPA** 会在 `macos-latest` 上自动构建并把
-`DeepSeek-Harness.ipa` 作为 Artifacts 上传（在 Actions 运行页下载）。也可手动 **Run workflow**。
+`DeepSeekHarness.ipa` 作为 Artifacts 上传（在 Actions 运行页下载）。也可手动 **Run workflow**。
 
 ---
 

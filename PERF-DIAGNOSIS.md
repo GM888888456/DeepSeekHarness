@@ -1,7 +1,7 @@
 # iOS 客户端耗电 / 发热 / 卡顿 诊断报告
 
 对象：`DeepHarness`（`online.xkit.harness`，0.3.0 build 2），源码 `/root/deepharness-replica`
-产物：`DeepSeek-Harness.ipa`（318 KB，二进制 894 KB，Release 构建，无 `LC_CODE_SIGNATURE`）
+产物：`DeepSeekHarness.ipa`（318 KB，二进制 894 KB，Release 构建，无 `LC_CODE_SIGNATURE`）
 
 ## 结论
 
