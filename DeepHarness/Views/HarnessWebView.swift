@@ -170,6 +170,24 @@ struct HarnessWebView: UIViewRepresentable {
     (function () {
       if (window.__dshBridgeInstalled) return;
       window.__dshBridgeInstalled = true;
+      // Safe area: the WKWebView now fills the whole screen (ignoresSafeArea),
+      // so the page must extend its viewport (viewport-fit=cover) for env(safe-area-inset-*).
+      function ensureViewportCover() {
+        try {
+          var meta = document.querySelector('meta[name="viewport"]');
+          if (meta) {
+            var content = meta.getAttribute('content') || '';
+            if (content.indexOf('viewport-fit') === -1) meta.setAttribute('content', content + ', viewport-fit=cover');
+          } else {
+            meta = document.createElement('meta');
+            meta.name = 'viewport';
+            meta.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+            (document.head || document.documentElement).appendChild(meta);
+          }
+        } catch (e) {}
+      }
+      ensureViewportCover();
+      document.addEventListener('DOMContentLoaded', ensureViewportCover);
 
       function post(theme) {
         try {
