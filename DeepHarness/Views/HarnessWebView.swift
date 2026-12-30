@@ -174,6 +174,7 @@ struct HarnessWebView: UIViewRepresentable {
       // so the page must extend its viewport (viewport-fit=cover) for env(safe-area-inset-*).
       function ensureViewportCover() {
         try {
+          if (!document.head) return;
           var meta = document.querySelector('meta[name="viewport"]');
           if (meta) {
             var content = meta.getAttribute('content') || '';
