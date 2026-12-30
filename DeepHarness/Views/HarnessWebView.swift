@@ -170,24 +170,6 @@ struct HarnessWebView: UIViewRepresentable {
     (function () {
       if (window.__dshBridgeInstalled) return;
       window.__dshBridgeInstalled = true;
-      // Full-screen web view: extend viewport so env(safe-area-inset-*) works for the page's own safe-area padding.
-      function ensureViewportCover() {
-        try {
-          if (!document.head) return;
-          var meta = document.querySelector('meta[name="viewport"]');
-          if (meta) {
-            var content = meta.getAttribute('content') || '';
-            if (content.indexOf('viewport-fit') === -1) meta.setAttribute('content', content + ', viewport-fit=cover');
-          } else {
-            meta = document.createElement('meta');
-            meta.name = 'viewport';
-            meta.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
-            document.head.appendChild(meta);
-          }
-        } catch (e) {}
-      }
-      ensureViewportCover();
-      document.addEventListener('DOMContentLoaded', ensureViewportCover);
 
       function post(theme) {
         try {
