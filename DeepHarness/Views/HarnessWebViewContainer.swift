@@ -46,7 +46,6 @@ struct HarnessWebViewContainer: View {
                 }
             }
             .statusBarHidden(false)
-            .ignoresSafeArea(.container, edges: .bottom)
     }
 
     // MARK: - Load error
