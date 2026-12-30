@@ -13,7 +13,7 @@ struct HarnessWebViewContainer: View {
         HarnessWebView(urlString: connection.normalizedURL,
                        connectionID: connection.id,
                        model: model)
-            .background(Color(.systemBackground))
+            .background(Color(red: 0.9843, green: 0.9451, blue: 0.9294).ignoresSafeArea()) // 页面底色 #fbf1ed 延伸到状态栏/灵动岛区域
             .overlay(alignment: .leading) {
                 // Invisible edge strip: swipe right from the left edge to go back.
                 Color.clear
@@ -46,7 +46,7 @@ struct HarnessWebViewContainer: View {
                 }
             }
             .statusBarHidden(false)
-            .ignoresSafeArea(.container, edges: .bottom)
+            .ignoresSafeArea()
     }
 
     // MARK: - Load error
